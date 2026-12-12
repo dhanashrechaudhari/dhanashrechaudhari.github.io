@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dhanashri Chaudhari — Portfolio</title>
+  <meta name="description" content="Portfolio of Dhanashri Chaudhari — Cloud & DevOps enthusiast." />
+  <style>
+  :root {
+  --accent: #e3b341; /* soft gold */
+  --text-dark: #fafafa;
+  --bg-dark: #635f5fff;
+  --bg-card: rgba(4, 4, 4, 0.92);
+}
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    /* ===== Top Navbar ===== */
+    header {
+      background: #000;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(106, 94, 18, 0.3);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .name {
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--accent);
+    }
+
+    .title {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 15px;
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(255, 254, 254, 0.85);
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .nav button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav button.active {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.05));
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+    }
+
+    main {
+      background: var(--bg-dark) center/cover no-repeat;
+      min-height: calc(100vh - 100px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 50px 20px;
+    }
+
+    main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(3px);
+    }
+
+    .card-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: 0 20px 60px rgba(212, 175, 55, 0.25);
+      transition: transform .35s ease, opacity .35s ease;
+    }
+
+    .card.hidden {
+      transform: translateY(12px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .card h1 {
+      margin: 0;
+      font-size: 28px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .muted {
+      color: #dcdcdc;
+      font-size: 17px;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .projects-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .proj {
+      width: 360px;
+      background: rgba(0, 0, 0, 0.9);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.3);
+      transition: 0.3s ease;
+    }
+
+    .proj:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    }
+
+    .proj strong {
+      color: #d4af37;
+      font-size: 18px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .proj .tiny {
+      color: white;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .proj img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .proj a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+      background-color: #d4af37;
+      color: black;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      text-decoration: none;
+      width: 120px;
+      transition: 0.3s;
+    }
+
+    .proj a:hover {
+      background-color: black;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+    }
+
+    .proj a span {
+      margin-right: 8px;
+    }
+
+.link-btn {
+  display: inline-block;
+  background: #d4af37;
+  color: #000;
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 10px 22px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.link-btn:hover {
+  background: #f5d878;
+  transform: scale(1.05);
+}
+
+   .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+/* Skill card style */
+.skill-box {
+  background: rgba(255, 255, 255, 0.05);  /* softer black glassy background */
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #ffffff;  /* pure white text */
+  padding: 14px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+/* Hover effect */
+.skill-box:hover {
+  background: var(--accent);  /* gold or accent color */
+  color: #000;  /* black text for readability */
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.6);
+}
+
+
+    .experience-card {
+      background: rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 22px;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.2);
+    }
+
+    .experience-card strong {
+      color: var(--accent);
+      font-size: 19px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .experience-meta {
+      color: #e0e0e0;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .experience-card p {
+      color: #dcdcdc;
+      line-height: 1.7;
+      margin: 8px 0 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 18px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      font-size: 16px;
+      transition: 0.3s;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .contact-item:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--accent);
+      transform: scale(1.03);
+    }
+
+    .link-btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), #b7950b);
+      color: black;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 12px;
+      transition: 0.3s;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 12px;
+      background: #000;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav {
+        margin-top: 10px;
+      }
+      .experience-card {
+      background: rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 22px;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.2);
+    }
+
+    .experience-card strong {
+      color: var(--accent);
+      font-size: 19px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .experience-meta {
+      color: #e0e0e0;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .experience-card p {
+      color: #dcdcdc;
+      line-height: 1.7;
+      margin: 8px 0 0;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="profile-info">
+      <div class="avatar"><img src="assets/profile.jpg" alt="Dhanashri Chaudhari"></div>
+      <div>
+        <div class="name">Dhanashri Chaudhari</div>
+        <div class="title">B.Tech IT · Cloud & DevOps Enthusiast</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-section="about">About</button>
+      <button class="nav-btn" data-section="education">Education</button>
+      <button class="nav-btn" data-section="experience">Experience</button>
+      <button class="nav-btn" data-section="projects">Projects</button>
+      <button class="nav-btn" data-section="skills">Skills</button>
+      <button class="nav-btn" data-section="achievements">Achievements</button>
+      <button class="nav-btn" data-section="resume">Resume</button>
+      <button class="nav-btn" data-section="blog">Blog</button>
+      <button class="nav-btn" data-section="contact">Contact</button>
+    </nav>
+  </header>
+
+  <main id="rightPanel">
+    <div class="card-wrap">
+      <article class="card" id="contentCard"></article>
+    </div>
+  </main>
+
+  <footer>© 2025 • Dhanashri Chaudhari</footer>
+
+  <script>
+    const content = {
+      about: {
+  title: "",
+  body: `
+    <section style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px;">
+      <div style="flex:1 1 420px;">
+        <span style="background:rgba(212,175,55,0.15);color:var(--accent);
+                     padding:6px 14px;border-radius:20px;font-weight:600;
+                     font-size:14px;display:inline-block;margin-bottom:18px;">
+          B.Tech IT • Cloud & DevOps
+        </span>
+        <h1 style="font-size:40px;margin:0;color:var(--accent);line-height:1.3;">
+          Hello, I’m <span style="color:#f5f5f5;">Dhanashri Chaudhari</span>
+        </h1>
+        <p style="color:#dcdcdc;font-size:18px;margin-top:18px;line-height:1.7;">
+          B.Tech. Information Technology student with keen interest in
+          <strong>Cloud Computing</strong>, <strong>DevOps</strong>, and <strong>Python</strong>.
+          Aspiring <strong>Cloud & DevOps Engineer</strong> with strong foundations in
+          cloud infrastructure, CI/CD pipelines, and automation.
+          Skilled in deploying websites on <strong>AWS</strong> and using
+          <strong>Docker</strong>, <strong>Kubernetes</strong>, and <strong>Jenkins</strong>.
+        </p>
+      </div>
+      <div style="flex:1 1 280px;display:flex;justify-content:center;">
+        <div style="width:260px;height:260px;background:rgba(255,255,255,0.05);
+                    border-radius:20px;overflow:hidden;box-shadow:0 0 30px rgba(212,175,55,0.25);
+                    border:1px solid rgba(212,175,55,0.25);">
+          <img src="assets/profile.jpg" alt="Dhanashri Chaudhari"
+               style="width:100%;height:100%;object-fit:cover;">
+        
+        </div>
+      </div>
+    </section>`
+},
+      education: {
+        title: "Education",
+        body: `<p class="muted"><strong>B.Tech in Information Technology</strong> (2022–2025)<br>SVKM’s Institute of Technology, Dhule | CGPA: 8.0</p>
+               <p class="muted"><strong>Diploma in Computer Science</strong> (2019–2022)<br>SSVP’s BSD College of Engineering, Dhule | 83.54%</p>`
+      },
+      experience: {
+        title: "Experience",
+        body: `
+          <div class="experience-card">
+            <strong>Trainee, AWS Cloud Engineer (Intern)</strong>
+            <div class="experience-meta">
+              Cravita Technologies India Private Limited · Pune<br>
+              June 2025 – December 2025
+            </div>
+            <p>
+              Completed an internship in AWS Cloud Engineering, gaining practical
+              exposure to cloud engineering concepts and professional technical
+              workflows.
+            </p>
+            <a href="Internship_Dhanashri.pdf#view=FitH"
+               target="_blank" rel="noopener noreferrer"
+               class="link-btn">Internship_Letter</a>
+          </div>`
+      },
+     projects: {
+  title: "Projects",
+  body: `
+
+   <div class="projects-grid">
+   <div class="proj">
+  <strong>Multi-Account AWS Governance</strong>
+  <div class="tiny">AWS Organizations, OUs, SCPs, IAM, CloudTrail
+  </div>
+
+  <img src="Multi-Account AWS Governance.png"
+       alt="Multi-Account AWS Governance">
+  <a href="https://github.com/dhanashrechaudhari/Multi-Account-AWS-Governance-Setup-using-AWS-Organizations-and-Service-Control-Policies.git" target="_blank">
+    <span>💻</span> GitHub
+  </a>
+</div>
+
+  <div class="proj">
+  <strong>Centralized CI/CD Platform using Jenkins</strong>
+  <div class="tiny">
+    Jenkins, GitHub, Shared Libraries, RBAC, CI/CD
+  </div>
+  <img src="CICD.png"
+       alt="Centralized Jenkins CI/CD Architecture">
+  <a href="https://github.com/dhanashrechaudhari/Centralized-CI-CD-Platform-Setup-for-Multiple-Applications-using-SharedJenkins-Infrastructure.git" target="_blank">
+    <span>💻</span> GitHub
+  </a>
+
+</div>
+
+  <div class="proj">
+  <strong>Secure Private Container Registry</strong>
+  <div class="tiny">
+    AWS ECR, Docker, IAM, Lifecycle Policies
+  </div>
+  <img src="Container-Registry.png"
+       alt="Secure Private Container Registry">
+  <a href="https://github.com/dhanashrechaudhari/Secure-Private-Container-Registry-with-Image-Lifecycle-and-Retention-Policies.git" target="_blank">
+    <span>💻</span> GitHub
+  </a>
+</div>
+
+<div class="proj">
+  <strong>Automated Incident Response System</strong>
+  <div class="tiny">
+    AWS EC2, CloudWatch, Lambda, IAM, Python
+  </div>
+  <img src="Automated Incident Response System.png"
+       alt="Automated Incident Response System">
+  <a href="https://github.com/dhanashrechaudhari/Automated-Incident-Response-System-using-CloudWatch-Alarms-and-LambdaRemediation.git" target="_blank">
+    <span>💻</span> GitHub
+  </a>
+</div>
+    
+<div class="proj">
+  <strong>Hybrid Infrastructure Monitoring</strong>
+  <div class="tiny">
+    AWS CloudWatch, EC2, Ubuntu, CloudWatch Agent, SNS
+  </div>
+  <img src="hybrid-monitoring.png"
+       alt="Hybrid Infrastructure Monitoring Architecture">
+  <a href="https://github.com/dhanashrechaudhari/Hybrid-Infrastructure-Monitoring-with-AWS-CloudWatch.git" target="_blank">
+    <span>💻</span> GitHub
+  </a>
+</div>
+
+
+
+    <div class="proj">
+      <strong>Three-Tier Web Application</strong>
+      <div class="tiny">AWS (EC2, RDS, S3, Nginx)</div>
+      <img src="3.png" alt="Three-Tier Web Application">
+      <a href="https://github.com/dhanashrechaudhari/Three-Tier-Project" target="_blank">
+        <span>💻</span> GitHub
+      </a>
+    </div>
+
+    <div class="proj">
+      <strong>Database Migration</strong>
+      <div class="tiny">AWS (RDS)</div>
+      <img src="RDS.jpg" alt="Database Migration">
+      <a href="https://github.com/dhanashrechaudhari/RDS-Migration-Deployment" target="_blank">
+        <span>💻</span> GitHub
+      </a>
+    </div>
+
+    <div class="proj">
+      <strong>Auto Scaling & Load Balancing</strong>
+      <div class="tiny">AWS (ASG, ALB)</div>
+      <img src="2.png" alt="Auto Scaling & Load Balancing">
+      <a href="https://github.com/dhanashrechaudhari/Deploying-Auto-Scaling-Group" target="_blank">
+        <span>💻</span> GitHub
+      </a>
+    </div>
+
+  </div>`
+},
+
+      skills: {
+        title: "Skills",
+        body: `<div class="skills-grid">
+                <div class="skill-box">Python</div>
+                <div class="skill-box">AWS</div>
+                <div class="skill-box">Docker</div>
+                <div class="skill-box">Kubernetes</div>
+                <div class="skill-box">Jenkins</div>
+                <div class="skill-box">Git & GitHub</div>
+                <div class="skill-box">Nginx</div>
+                <div class="skill-box">MySQL</div>
+                <div class="skill-box">Linux</div>
+              </div>`
+      },
+      achievements: {
+  title: "Achievements & Certifications",
+  body: `
+  <div class="section-block">
+    <div class="projects-grid">
+      <div class="proj">
+  <strong>🏅 Master in Cloud Architecture (AWS + DevOps)</strong>
+  <div class="tiny">5-Month Training Program – Fortune Cloud Technologies Pvt. Ltd.</div>
+  <a href="certificates/AWS&DevOps.pdf#view=FitH" target="_blank" class="link-btn">📄 View</a>
+</div>
+
+      <div class="proj">
+        <strong>🏅 Campus Credentials Certification</strong>
+        <div class="tiny">240 hours training in Python & Aptitude</div>
+        <a href="certificates/CC.pdf#view=FitH" target="_blank" class="link-btn">📄 View</a>
+      </div>
+
+      <div class="proj">
+        <strong>📜 YMER Journal Paper Publication</strong>
+        <div class="tiny">Research Paper Published</div>
+        <a href="certificates/research paper.pdf#view=FitH" target="_blank" class="link-btn">📄 View</a>
+      </div>
+
+      <div class="proj">
+        <strong>💻 NVIDIA Summer School Participation</strong>
+        <div class="tiny">Compilers for AI/ML (PCCOE & NVIDIA)</div>
+        <a href="certificates/nvidia.pdf#view=FitH" target="_blank" class="link-btn">📄 View</a>
+      </div>
+
+      <div class="proj">
+        <strong>🌐 3rd International Conference on Futuristic Technologies</strong>
+        <div class="tiny">Research Presentation</div>
+        <a href="certificates/AI tutor.pdf#view=FitH" target="_blank" class="link-btn">📄 View</a>
+      </div>
+
+      <div class="proj">
+        <strong>🐍 Python 3.4.3 Training Certification</strong>
+        <div class="tiny">Spoken Tutorial, IIT Bombay</div>
+        <a href="certificates/python.pdf#view=FitH" target="_blank" class="link-btn">📄 View</a>
+      </div>
+
+      <div class="proj">
+        <strong>☕ Java Training Certification</strong>
+        <div class="tiny">Spoken Tutorial, IIT Bombay</div>
+        <a href="certificates/java.pdf#view=FitH" target="_blank" class="link-btn">📄 View</a>
+      </div>
+    </div>
+  </div>`
+},
+
+      resume: {
+        title: "Resume",
+        body: `<p class="muted">You can view my latest resume below.</p>
+               <a href="assets/Resume.pdf#view=FitH" class="link-btn" target="_blank">📄 View Resume</a>`
+      },
+      blog: {
+        title: "My Blog",
+        body: `<p class="muted">I share technical insights on Medium.</p>
+               <a class="link-btn" href="https://medium.com/@chaudharidhanashri2603" target="_blank">Visit My Medium</a>`
+      },
+      contact: {
+        title: "Contact",
+        body: `<p class="muted">Let's connect for opportunities.</p>
+               <div class="contact-grid">
+                 <div class="contact-item">📧 dhanashric647@gmail.com</div>
+                 <div class="contact-item">📞 +91-7249869169</div>
+                 <div class="contact-item">📍 Pune, Maharashtra</div>
+                 <div class="contact-item">💼 <a href="https://www.linkedin.com/in/dhanashri-chaudhari-b6abb7284/" target="_blank" style="color: var(--accent); text-decoration:none;">LinkedIn Profile</a></div>
+                 <div class="contact-item">💻<a href="https://github.com/dhanashrechaudhari" target="_blank" style="color: var(--accent); text-decoration:none;">Github Profile</a></div>
+               </div>`
+      }
+    };
+
+    const card = document.getElementById('contentCard');
+    const navButtons = Array.from(document.querySelectorAll('.nav-btn'));
+
+    function renderSection(key) {
+      const s = content[key];
+      if (!s) return;
+      card.classList.add('hidden');
+      navButtons.forEach(b => b.classList.toggle('active', b.dataset.section === key));
+      setTimeout(() => {
+        card.innerHTML = `<h1>${s.title}</h1>${s.body}`;
+        card.classList.remove('hidden');
+      }, 260);
+      history.replaceState(null, '', '#' + key);
+    }
+
+    navButtons.forEach(btn => btn.addEventListener('click', () => renderSection(btn.dataset.section)));
+    const initial = (location.hash && location.hash.slice(1)) || 'about';
+    setTimeout(() => renderSection(initial), 60);
+  </script>
+</body>
+</html>
